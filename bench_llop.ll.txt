@@ -1,0 +1,20 @@
+define i32 @main() {
+entry:
+  br label %loop
+
+loop:
+  %i = phi i64 [ 0, %entry ], [ %next, %body ]
+  %acc = phi i64 [ 0, %entry ], [ %acc2, %body ]
+  %cmp = icmp slt i64 %i, 20000000
+  br i1 %cmp, label %body, label %exit
+
+body:
+  %mul = mul i64 %i, 3
+  %acc2 = add i64 %acc, %mul
+  %next = add i64 %i, 1
+  br label %loop
+
+exit:
+  %r = trunc i64 %acc to i32
+  ret i32 %r
+}

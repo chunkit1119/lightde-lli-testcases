@@ -1,0 +1,15 @@
+; uaf_heap.ll
+; 目的：验证 free 后再次访问（UAF）会被 LightDE 拦截
+
+declare i8* @malloc(i64)
+declare void @free(i8*)
+
+define i32 @main() {
+entry:
+  %raw = call i8* @malloc(i64 4)
+  %p = bitcast i8* %raw to i32*
+  store i32 7, i32* %p, align 4
+  call void @free(i8* %raw)
+  %v = load i32, i32* %p, align 4
+  ret i32 %v
+}

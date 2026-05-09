@@ -1,0 +1,12 @@
+; illegal_write.ll
+; 目的：验证越界写会被 LightDE 拦截
+
+define i32 @main() {
+entry:
+  %buf = alloca [4 x i8], align 1
+  %base = getelementptr inbounds [4 x i8], [4 x i8]* %buf, i64 0, i64 0
+  %oob = getelementptr i8, i8* %base, i64 10
+  %p64 = bitcast i8* %oob to i64*
+  store i64 123456789, i64* %p64, align 8
+  ret i32 0
+}

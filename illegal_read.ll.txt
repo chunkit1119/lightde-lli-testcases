@@ -1,0 +1,13 @@
+; RUN:
+;   lli --force-interpreter illegal_read.ll
+; EXPECT: [LightDE] blocked load
+
+declare i32 @puts(i8*)
+
+define i32 @main() {
+entry:
+  ; 空指针非法读
+  %p = inttoptr i64 0 to i32*
+  %v = load i32, i32* %p, align 4
+  ret i32 %v
+}
